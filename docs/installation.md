@@ -29,3 +29,8 @@ python examples/05-coverage-aware-parcels/run.py --output-dir output/coverage
 The tests render HTML from synthetic inputs; they do not prove browser behavior against live basemaps or production datasets. Remove only generated output after confirming its location.
 
 **Status: pinned Folium dependency and Python 3.11/3.12 CI runtime documented; no fleet/browser validation is claimed.**
+
+
+## CI runner safety boundary
+
+The current `ci.yml` workflow triggers on `pull_request` and runs on `[self-hosted, Linux, X64, zqm-linux]`. It installs Python dependencies and executes repository tests on that runner. The estate's self-hosted runner isolation and public-PR trust boundary have not been independently verified. Do not dispatch this workflow or accept untrusted pull-request execution on the persistent runner until isolation, workspace cleanup, and network/credential boundaries are verified. This audit did not execute the workflow.
